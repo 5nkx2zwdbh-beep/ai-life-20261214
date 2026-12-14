@@ -29,6 +29,11 @@ def validate(line):
         raise ValueError(f"anchors missing: {missing}")
     if "coffee" not in lowered:
         raise ValueError("the king lost his coffee")
+    # Two AIs doing the work and one human doing the reigning
+    # is the joke; both email verbs must stay in the line.
+    assert "writes" in lowered and "reads" in lowered
+    assert "boss" in lowered, "the other AI needs an owner"
+    assert len(line) <= 140, "the cap is the contest rule"
     return line
 
 
